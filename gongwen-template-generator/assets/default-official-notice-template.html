@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有关8月2日放假的通知</title>
+  <style>
+    :root {
+      --paper-width: 210mm;
+      --paper-height: 297mm;
+      --text: #111;
+      --muted: #666;
+      --red: #d40000;
+      --page-bg: #edf5e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: "FangSong", "FangSong_GB2312", "STFangsong", "SimSun", serif;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid #ddd;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .toolbar button {
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid #c8c8c8;
+      background: #fff;
+      color: #222;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .toolbar button.primary {
+      border-color: var(--red);
+      background: var(--red);
+      color: #fff;
+    }
+
+    .page {
+      width: var(--paper-width);
+      min-height: var(--paper-height);
+      margin: 24px auto;
+      padding: 18mm 28mm 20mm 28mm;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      position: relative;
+    }
+
+    .doc-head {
+      font-size: 16pt;
+      line-height: 28pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      white-space: nowrap;
+      border-bottom: 2.5pt solid var(--red);
+      padding-bottom: 3mm;
+      margin-bottom: 29mm;
+    }
+
+    .doc-head strong {
+      font-family: "KaiTi", "KaiTi_GB2312", "STKaiti", "SimKai", serif;
+      font-weight: 700;
+    }
+
+    .title {
+      margin: 0 0 22mm;
+      text-align: center;
+      font-family: "SimSun", "Songti SC", serif;
+      font-size: 22pt;
+      font-weight: 400;
+      line-height: 34pt;
+    }
+
+    .recipient,
+    .body-text,
+    .closing,
+    .signature {
+      font-size: 16pt;
+      line-height: 28pt;
+    }
+
+    .recipient {
+      margin: 0 0 8mm;
+    }
+
+    .body-text p {
+      margin: 0;
+      text-indent: 2em;
+      text-align: justify;
+    }
+
+    .body-text .section {
+      margin-top: 0;
+      text-indent: 0;
+      font-family: "SimHei", "Heiti SC", sans-serif;
+      font-weight: 700;
+    }
+
+    .body-text .subsection {
+      text-indent: 2em;
+      font-family: "KaiTi", "KaiTi_GB2312", "STKaiti", "SimKai", serif;
+      font-weight: 700;
+    }
+
+    .closing {
+      margin-top: 6mm;
+      text-indent: 2em;
+    }
+
+    .signature {
+      width: 68mm;
+      margin: 10mm 0 0 auto;
+      text-align: center;
+      line-height: 28pt;
+    }
+
+    .page-number {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14mm;
+      text-align: center;
+      color: #888;
+      font-size: 12pt;
+      font-family: "FangSong", "FangSong_GB2312", serif;
+    }
+
+    .corner {
+      position: absolute;
+      width: 8mm;
+      height: 8mm;
+      border-color: #d8d8d8;
+      border-style: solid;
+    }
+
+    .corner.left {
+      left: 28mm;
+      bottom: 28mm;
+      border-width: 1px 0 0 1px;
+    }
+
+    .corner.right {
+      right: 28mm;
+      bottom: 28mm;
+      border-width: 1px 1px 0 0;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        min-height: 297mm;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="primary" onclick="window.print()">打印 / 另存为 PDF</button>
+    <button onclick="downloadHtml()">下载 HTML</button>
+  </div>
+
+  <main class="page">
+    <header class="doc-head">
+      <span>红头公文生成器〔2026〕1号</span>
+      <span>签发人：<strong>王丹</strong></span>
+    </header>
+
+    <h1 class="title">有关8月2日放假的通知</h1>
+
+    <p class="recipient">综合管理部：</p>
+
+    <section class="body-text">
+      <p>为统筹公司生产经营与员工休息权益，经公司研究决定，现就2026年8月2日放假相关事项通知如下：</p>
+
+      <p class="section">一、放假时间安排</p>
+      <p>2026年8月2日（星期日）全体员工放假1天。</p>
+
+      <p class="section">二、有关工作要求</p>
+      <p class="subsection">（一）做好节前工作部署。</p>
+      <p>各部门要在放假前梳理完成当期重点工作，妥善安排好假期值班、应急值守等相关事宜，确保各项工作平稳有序衔接。</p>
+
+      <p class="subsection">（二）强化安全风险防范。</p>
+      <p>各部门要在放假前开展安全隐患排查，重点做好办公区域水电、设备、消防等方面的安全检查，关好门窗、切断非必要电源，严防各类安全事故发生。</p>
+
+      <p class="subsection">（三）严格人员出行管理。</p>
+      <p>放假期间，员工要注意人身财产安全，如需离开工作所在地，须按照公司员工外出管理相关规定履行报备手续。</p>
+
+      <p class="subsection">（四）做好应急值守保障。</p>
+      <p>综合管理部要统筹安排好假期值班工作，明确值班人员岗位职责，确保值班联络畅通。遇有重大突发事件或紧急情况，要第一时间按规定报告并妥善处置。</p>
+
+      <p class="section">三、其他事项</p>
+      <p>请各部门于2026年7月30日前将本部门假期值班表报送至综合管理部备案。</p>
+    </section>
+
+    <p class="closing">特此通知。</p>
+
+    <div class="signature">
+      <div>红头公文生成器</div>
+      <div>2026年7月30日</div>
+    </div>
+
+    <div class="corner left"></div>
+    <div class="corner right"></div>
+    <div class="page-number">- 1 -</div>
+  </main>
+
+  <script>
+    function downloadHtml() {
+      const html = "<!doctype html>\\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "有关8月2日放假的通知.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
