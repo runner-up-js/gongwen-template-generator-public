@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于2026年国庆节放假安排的通知</title>
+  <style>
+    :root {
+      --paper-width: 210mm;
+      --paper-height: 297mm;
+      --text: #111;
+      --red: #d40000;
+      --page-bg: #edf5e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: "FangSong", "FangSong_GB2312", "STFangsong", "SimSun", serif;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid #ddd;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .toolbar button {
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid #c8c8c8;
+      background: #fff;
+      color: #222;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .toolbar button.primary {
+      border-color: var(--red);
+      background: var(--red);
+      color: #fff;
+    }
+    .page {
+      width: var(--paper-width);
+      min-height: var(--paper-height);
+      margin: 24px auto;
+      padding: 18mm 28mm 20mm 28mm;
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      position: relative;
+    }
+    .doc-head {
+      font-size: 16pt;
+      line-height: 28pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      white-space: nowrap;
+      border-bottom: 2.5pt solid var(--red);
+      padding-bottom: 3mm;
+      margin-bottom: 29mm;
+    }
+    .doc-head strong {
+      font-family: "KaiTi", "KaiTi_GB2312", "STKaiti", "SimKai", serif;
+      font-weight: 700;
+    }
+    .title {
+      margin: 0 0 22mm;
+      text-align: center;
+      font-family: "SimSun", "Songti SC", serif;
+      font-size: 22pt;
+      font-weight: 400;
+      line-height: 34pt;
+    }
+    .recipient, .body-text, .closing, .signature {
+      font-size: 16pt;
+      line-height: 28pt;
+    }
+    .recipient { margin: 0 0 8mm; }
+    .body-text p {
+      margin: 0;
+      text-indent: 2em;
+      text-align: justify;
+    }
+    .body-text .section {
+      text-indent: 0;
+      font-family: "SimHei", "Heiti SC", sans-serif;
+      font-weight: 700;
+    }
+    .body-text .subsection {
+      text-indent: 2em;
+      font-family: "KaiTi", "KaiTi_GB2312", "STKaiti", "SimKai", serif;
+      font-weight: 700;
+    }
+    .closing {
+      margin-top: 6mm;
+      text-indent: 2em;
+    }
+    .signature {
+      width: 68mm;
+      margin: 10mm 0 0 auto;
+      text-align: center;
+      line-height: 28pt;
+    }
+    .page-number {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14mm;
+      text-align: center;
+      color: #888;
+      font-size: 12pt;
+      font-family: "FangSong", "FangSong_GB2312", serif;
+    }
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        min-height: 297mm;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="primary" onclick="window.print()">打印 / 另存为 PDF</button>
+    <button onclick="downloadHtml()">下载 HTML</button>
+  </div>
+  <main class="page">
+    <header class="doc-head">
+      <span>红头公文生成器〔2026〕2号</span>
+      <span>签发人：<strong>王丹</strong></span>
+    </header>
+    <h1 class="title">关于2026年国庆节放假安排的通知</h1>
+    <p class="recipient">各部门：</p>
+    <section class="body-text">
+      <p>根据国务院办公厅关于2026年部分节假日安排的有关通知精神，结合工作实际，现将2026年国庆节放假安排及有关事项通知如下：</p>
+      <p class="section">一、放假时间安排</p>
+      <p>2026年10月1日（星期四）至10月7日（星期三）放假调休，共7天。9月20日（星期日）、10月10日（星期六）上班。</p>
+      <p class="section">二、有关工作要求</p>
+      <p class="subsection">（一）做好节前工作统筹。</p>
+      <p>各部门要结合年度重点任务和近期工作安排，提前做好工作衔接，妥善安排值班值守、业务办理、客户服务等事项，确保节前节后各项工作平稳有序。</p>
+      <p class="subsection">（二）落实安全管理责任。</p>
+      <p>放假前，各部门要组织开展办公区域安全检查，重点排查用电、消防、设备、门窗及重要资料保管等方面风险，及时消除安全隐患。</p>
+      <p class="subsection">（三）严格值班和信息报送。</p>
+      <p>节日期间值班人员要保持通讯畅通，认真履行岗位职责。遇有突发事件或重要情况，应第一时间报告并按规定妥善处置。</p>
+      <p class="subsection">（四）倡导文明安全出行。</p>
+      <p>全体人员要合理安排假期出行，增强安全防范意识，遵守交通规则和公共秩序，度过平安、文明、祥和的节日假期。</p>
+      <p class="section">三、其他事项</p>
+      <p>请各部门于2026年9月25日前将假期值班安排报综合管理部备案。</p>
+    </section>
+    <p class="closing">特此通知。</p>
+    <div class="signature">
+      <div>红头公文生成器</div>
+      <div>2026年8月3日</div>
+    </div>
+    <div class="page-number">- 1 -</div>
+  </main>
+  <script>
+    function downloadHtml() {
+      const html = "<!doctype html>\\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "关于2026年国庆节放假安排的通知.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

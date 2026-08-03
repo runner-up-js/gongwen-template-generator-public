@@ -1,11 +1,19 @@
 ---
 name: gongwen-template-generator
-description: 一键生成中文公文和可下载 HTML 公文模板。融合公文写作、GB/T 9704-2012 格式检查、15类公文结构、图片/文档素材提取流程；当用户要根据图片里的公文要求生成模板、根据内容生成通知/请示/报告/函/纪要等公文、润色或审核公文、从 docx/pdf 提取图片素材用于模板复刻时使用。默认使用 assets/default-official-notice-template.html 作为红头公文 HTML 模板。
+description: 一键生成中文公文，可输出 HTML 和 Word（.docx）产物。融合公文写作、GB/T 9704-2012 格式检查、15类公文结构、图片/文档素材提取流程；当用户要根据图片里的公文要求生成模板、根据内容生成通知/请示/报告/函/纪要等公文、润色或审核公文、从 docx/pdf 提取图片素材用于模板复刻时使用。默认仅使用 assets/default-official-notice-template.html 作为红头公文 HTML 模板。
 ---
 
 # Gongwen Template Generator
 
-Use this skill to turn user-provided text, screenshots, Word/PDF references, or rough notes into Chinese official-document style output, especially downloadable HTML templates.
+Use this skill to turn user-provided text, screenshots, Word/PDF references, or rough notes into Chinese official-document style output. Output artifacts are optional unless the user asks for files, but the skill must be able to produce both downloadable HTML and Word `.docx` artifacts.
+
+## Artifact Contract
+
+- Supported file artifacts must include HTML (`.html`) and Word (`.docx`).
+- If the user asks for "产物", "文件", "下载", or a reusable template without naming a format, produce HTML and Word by default.
+- If the user names only one format, produce that format and mention that the other supported format can also be generated from the same structured input.
+- Do not claim support for PDF, images, Excel, or other artifact formats unless you actually generate them through available tools in the current turn.
+- Keep the same normalized document fields across HTML and Word outputs so their contents match.
 
 ## Core Workflow
 
@@ -34,7 +42,7 @@ Use this skill to turn user-provided text, screenshots, Word/PDF references, or 
    - 二级标题: `（一）` with 楷体 3号.
    - 发文字号 uses `〔2026〕1号` style brackets, not `[2026]1号`.
    - Dates use `2026年8月3日`, not `2026-08-03`.
-5. Produce the requested artifact. For HTML, use the bundled default template unless the user provides another style.
+5. Produce the requested artifact. HTML and Word must be available outputs. For HTML, use the bundled default template unless the user provides another style.
 6. Check the final document for missing fields, wrong hierarchy numbering, inconsistent dates, and obvious layout problems.
 
 ## Default HTML Template
@@ -42,6 +50,8 @@ Use this skill to turn user-provided text, screenshots, Word/PDF references, or 
 The default template is bundled at:
 
 `assets/default-official-notice-template.html`
+
+This is the only bundled local default template. Treat it as a concrete local asset, not as a model-invented style. Do not hallucinate additional local templates, hidden Word templates, government seals, logos, watermarks, or organization-specific assets. If the user needs those, ask for source material or create them explicitly as new artifacts.
 
 When the user asks for a downloadable HTML 公文 template, copy or adapt this asset. It already includes:
 
@@ -88,6 +98,16 @@ Input JSON shape:
 ```
 
 Use level `1` for 一级标题, level `2` for 二级标题, and level `0` for body paragraphs.
+
+## Deterministic Word Generation
+
+For structured input, use the script:
+
+```bash
+python3 scripts/generate_official_docx.py input.json output.docx
+```
+
+It accepts the same JSON shape as the HTML generator and uses only Python standard library modules. The generated Word document applies A4 page size, GB-style margins, Chinese official-document fonts where available, red document-number header text, centered title, body hierarchy, closing phrase, signature organization, and date.
 
 ## Image And Document Extraction
 
